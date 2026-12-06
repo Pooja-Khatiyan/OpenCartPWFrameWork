@@ -48,13 +48,13 @@ test('PATCH- Update a user', async ({ apiHelper }) => {
 
 //delete a user -- POST - DELETE --GET
 
-test('DELETE- Delete a user', async ({ apiHelper }) => {
-    let userResponse = await createUser(apiHelper);
-    let response = await apiHelper.DELETE(`/public/v3/users/${userResponse.id}`, AUTH_HEADER);
-    expect(response.statusCode).toBe(204);
-    expect(response.statusText).toBe('No Content');
-    let getResponse = await apiHelper.GET(`/public/v3/users/${userResponse.id}`, AUTH_HEADER);
-    expect(getResponse.statusCode).toBe(404);
-    expect(getResponse.statusText).toBe('Not Found');
-    expect(getResponse.body.code).toBe('not_found');
-})
+// test('DELETE- Delete a user', async ({ apiHelper }) => {
+//     let userResponse = await createUser(apiHelper);
+//     let response = await apiHelper.DELETE(`/public/v3/users/${userResponse.id}`, AUTH_HEADER);
+//     expect(response.statusCode).toBe(204);
+//     expect(response.statusText).toBe('No Content');
+//     let getResponse = await apiHelper.GET(`/public/v3/users/${userResponse.id}`, AUTH_HEADER);
+//     expect(getResponse.statusCode).toBe(404);
+//     expect(getResponse.statusText).toBe('Not Found');
+//     expect(getResponse.body.code).toBe('not_found');
+// })

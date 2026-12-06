@@ -14,7 +14,7 @@ export class BasePage {
 
     constructor(page: Page) {
         this.page = page;
-        this.logo = page.getByAltText('');
+        this.logo = page.getByAltText('naveenopencart');
         this.searchBox = page.getByRole('textbox', { name: 'Search' });
         this.searchIcon = page.locator('div#search button');
         this.footerLinks = page.locator('footer a');
