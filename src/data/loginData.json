@@ -1,0 +1,19 @@
+[
+    {
+        "username": "pwtest@opencart.com",
+        "password": "test@1234"
+    },
+    {
+        "username": "",
+        "password": "test@1234"
+    },
+    {
+        "username": "pwtest@opencart",
+        "password": ""
+    },
+     {
+        "username": "pwbatch@opencart.com",
+        "password": ""
+    }
+    
+]
