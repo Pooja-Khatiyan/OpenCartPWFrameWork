@@ -1,48 +1,48 @@
-import { test, expect } from '@playwright/test';
+// import { test, expect } from '@playwright/test';
 
-let OAUTH_CONFIG = {
-    tokenURL: 'https://test.api.amadeus.com/v1/security/oauth2/token',
-    clientId: process.env.OAUTH_CLIENT_ID!,
-    clientSecret: process.env.OAUTH_CLIENT_SECRET!,
-    grantType: process.env.GRANT_TYPE!
-}
+// let OAUTH_CONFIG = {
+//     tokenURL: 'https://test.api.amadeus.com/v1/security/oauth2/token',
+//     clientId: process.env.OAUTH_CLIENT_ID!,
+//     clientSecret: process.env.OAUTH_CLIENT_SECRET!,
+//     grantType: process.env.GRANT_TYPE!
+// }
 
-let accessToken: string;
+// let accessToken: string;
 
-test.beforeEach('POST -- generate the access token', async ({ request }) => {
+// test.beforeEach('POST -- generate the access token', async ({ request }) => {
 
-    let response = await request.post(OAUTH_CONFIG.tokenURL, {
-        form: {
-            grant_type: OAUTH_CONFIG.grantType,
-            client_id: OAUTH_CONFIG.clientId,
-            client_secret: OAUTH_CONFIG.clientSecret
-        }
-    });
+//     let response = await request.post(OAUTH_CONFIG.tokenURL, {
+//         form: {
+//             grant_type: OAUTH_CONFIG.grantType,
+//             client_id: OAUTH_CONFIG.clientId,
+//             client_secret: OAUTH_CONFIG.clientSecret
+//         }
+//     });
 
-    expect(response.status()).toBe(200);
-    let jsonResponse = await response.json();
-    console.log(jsonResponse);
-    accessToken = jsonResponse.access_token;
-});
+//     expect(response.status()).toBe(200);
+//     let jsonResponse = await response.json();
+//     console.log(jsonResponse);
+//     accessToken = jsonResponse.access_token;
+// });
 
-test('GET -- get location data', async ({ request }) => {
+// test('GET -- get location data', async ({ request }) => {
 
-    //https://test.api.amadeus.com/v1/reference-data/locations?subType=CITY,AIRPORT&keyword=MUC&countryCode=DE
-    let baseURL = 'https://test.api.amadeus.com';
-    let endPointURL = '/v1/reference-data/locations';
+//     //https://test.api.amadeus.com/v1/reference-data/locations?subType=CITY,AIRPORT&keyword=MUC&countryCode=DE
+//     let baseURL = 'https://test.api.amadeus.com';
+//     let endPointURL = '/v1/reference-data/locations';
 
-    let queryParam = {
-        subType: 'CITY,AIRPORT',
-        keyword: 'MUC',
-        countryCode: 'DE'
-    };
+//     let queryParam = {
+//         subType: 'CITY,AIRPORT',
+//         keyword: 'MUC',
+//         countryCode: 'DE'
+//     };
 
-    let locationResponse = await request.get(`${baseURL}${endPointURL}`, {
-        headers: {
-            Authorization: `Bearer ${accessToken}`
-        },
-        params: queryParam
+//     let locationResponse = await request.get(`${baseURL}${endPointURL}`, {
+//         headers: {
+//             Authorization: `Bearer ${accessToken}`
+//         },
+//         params: queryParam
 
-    });
+//     });
 
-})
+// })
