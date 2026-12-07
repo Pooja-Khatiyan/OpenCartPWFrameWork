@@ -1,6 +1,7 @@
 import { ApiHelper } from '../../src/api/ApiHelper';
 import { test, expect } from '../../src/fixtures/apifixtures'
 
+const API_BASE_URL = process.env.API_BASE_URL;
 let AUTH_HEADER = {
     Authorization: process.env.API_TOKEN!
 }
@@ -15,7 +16,7 @@ let updatedUserData = {
 }
 
 async function createUser(apiHelper: ApiHelper) {
-    let response = await apiHelper.POST('/public/v3/users', userData, AUTH_HEADER);
+    let response = await apiHelper.POST(`${API_BASE_URL}/public/v3/users`, userData, AUTH_HEADER);
     let userId = response.body.id;
     console.log('user id is :', userId);
     expect(response.statusCode).toBe(201);
@@ -28,7 +29,7 @@ async function createUser(apiHelper: ApiHelper) {
 //Create a user --POST -- fetch userID -- GET
 test('POST- Create a new user', async ({ apiHelper }) => {
     let userResponse = await createUser(apiHelper);
-    let response = await apiHelper.GET(`/public/v3/users/${userResponse.id}`, AUTH_HEADER);
+    let response = await apiHelper.GET(`${API_BASE_URL}/public/v3/users/${userResponse.id}`, AUTH_HEADER);
     expect(response.statusCode).toBe(200);
     expect(response.body.name).toBe(userData.name);
 })
@@ -37,10 +38,10 @@ test('POST- Create a new user', async ({ apiHelper }) => {
 
 test('PATCH- Update a user', async ({ apiHelper }) => {
     let userResponse = await createUser(apiHelper);
-    let response = await apiHelper.PATCH(`/public/v3/users/${userResponse.id}`, updatedUserData, AUTH_HEADER);
+    let response = await apiHelper.PATCH(`${API_BASE_URL}/public/v3/users/${userResponse.id}`, updatedUserData, AUTH_HEADER);
     expect(response.statusCode).toBe(200);
     expect(response.body.name).toBe(updatedUserData.name);
-    let getResponse = await apiHelper.GET(`/public/v3/users/${userResponse.id}`, AUTH_HEADER);
+    let getResponse = await apiHelper.GET(`${API_BASE_URL}/public/v3/users/${userResponse.id}`, AUTH_HEADER);
     expect(getResponse.statusCode).toBe(200);
     expect(getResponse.body.name).toBe(updatedUserData.name);
 })

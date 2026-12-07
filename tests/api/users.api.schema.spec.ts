@@ -6,6 +6,7 @@ import { test, expect } from '../../src/fixtures/apifixtures';
 import Ajv from 'ajv';
 
 let userId: string;
+const API_BASE_URL = process.env.API_BASE_URL;
 
 let AUTH_HEADER = {
     Authorization: process.env.API_TOKEN!
@@ -86,12 +87,12 @@ test('GET a specific user', async ({ apiHelper }) => {
     }
 
     //create a user
-    let CreateResponse = await apiHelper.POST('/public/v3/users', userData, AUTH_HEADER);
+    let CreateResponse = await apiHelper.POST(`${API_BASE_URL}/public/v3/users`, userData, AUTH_HEADER);
     userId = CreateResponse.body.id;
     console.log('user id is :', userId);
 
     //get a user
-    let UserResponse = await apiHelper.GET(`/public/v3/users/${userId}`, AUTH_HEADER);
+    let UserResponse = await apiHelper.GET(`${API_BASE_URL}/public/v3/users/${userId}`, AUTH_HEADER);
     expect(UserResponse.statusCode).toBe(200);
 
     //schema validation code
@@ -106,7 +107,7 @@ test('GET a specific user', async ({ apiHelper }) => {
 
 test('GET -- all user', async ({ apiHelper }) => {
     //get a user
-    let getUsersResponse = await apiHelper.GET(`/public/v3/users`, AUTH_HEADER);
+    let getUsersResponse = await apiHelper.GET(`${API_BASE_URL}/public/v3/users`, AUTH_HEADER);
     expect(getUsersResponse.statusCode).toBe(200);
 
     //schema validation code
