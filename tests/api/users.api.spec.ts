@@ -38,7 +38,7 @@ test('create a user ', async ({ request }) => {
 })
 
 test('get specific user test', async ({ request }) => {
-    let response = await request.get(`${API_BASE_URL}/public/v3/users/01a24eb2-4ec5-7d2c-bb9b-592be2f579ea`, {
+    let response = await request.get(`${API_BASE_URL}/public/v3/users/01a24ec0-4485-7831-ab60-4b8a6515dee3`, {
         headers: AUTH_TOKEN
     });
     console.log('response is :', response);
@@ -52,7 +52,7 @@ test('update the user test', async ({ request }) => {
     let userData = {
         email: `puja.latiyan_${Date.now()}@yopmail.com`
     }
-    let apiResponse = await request.patch(`${API_BASE_URL}/public/v3/users/01a24eb2-4ec5-7d2c-bb9b-592be2f579ea`, {
+    let apiResponse = await request.patch(`${API_BASE_URL}/public/v3/users/01a24ec0-4485-7831-ab60-4b8a6515dee3`, {
         headers: AUTH_TOKEN,
         data: userData
     });
@@ -64,7 +64,7 @@ test('update the user test', async ({ request }) => {
 
 
 test('delete the user tset', async ({ request }) => {
-    let apiResponse = await request.delete(`${API_BASE_URL}/public/v3/users/01a24eb2-4ec5-7d2c-bb9b-592be2f579ea`, {
+    let apiResponse = await request.delete(`${API_BASE_URL}/public/v3/users/01a24ec0-4485-7831-ab60-4b8a6515dee3`, {
         headers: AUTH_TOKEN
     });
     console.log('status code is : ', apiResponse.status());
