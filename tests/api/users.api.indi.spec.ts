@@ -27,7 +27,7 @@ async function createUser(apiHelper: ApiHelper) {
 }
 
 //Create a user --POST -- fetch userID -- GET
-test('POST- Create a new user', async ({ apiHelper }) => {
+test('@regression POST- Create a new user', async ({ apiHelper }) => {
     let userResponse = await createUser(apiHelper);
     let response = await apiHelper.GET(`${API_BASE_URL}/public/v3/users/${userResponse.id}`, AUTH_HEADER);
     expect(response.statusCode).toBe(200);
