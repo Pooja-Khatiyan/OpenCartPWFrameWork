@@ -1,0 +1,3 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","1659","@smoke user is able to login to app test","chromium","2026-12-09","passed","2026-12-09","","loginpage.spec.ts","",""
+"","893","@smoke login page title test","chromium","2026-12-09","passed","2026-12-09","","loginpage.spec.ts","",""

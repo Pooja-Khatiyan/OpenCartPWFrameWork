@@ -1,0 +1,1 @@
+user credentials = playwright2026@opencart.com : Test@1234

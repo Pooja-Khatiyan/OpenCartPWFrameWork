@@ -1,0 +1,3 @@
+Auth API Response:  { token: 'f96c1421d03c862' }
+token ----> f96c1421d03c862
+Booking ID:  2487
